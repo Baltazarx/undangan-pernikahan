@@ -54,6 +54,24 @@ export const session = (() => {
      * @returns {Promise<ReturnType<typeof dto.baseResponse<object>>}
      */
     const guest = () => {
+        const apiUrl = document.body.getAttribute('data-url');
+
+        // Jika tidak ada API, gunakan mode lokal tanpa fetch
+        if (!apiUrl) {
+            const config = storage('config');
+            // Set default minimal agar fitur dasar tetap jalan tanpa backend
+            // Tambahkan/ubah sesuai kebutuhan tampilan
+            const defaults = {
+                comment_enabled: false,
+            };
+
+            for (const [k, v] of Object.entries(defaults)) {
+                config.set(k, v);
+            }
+
+            return Promise.resolve(dto.baseResponse(HTTP_STATUS_OK, defaults, null));
+        }
+
         return request(HTTP_GET, '/api/config')
             .token(getToken())
             .send()

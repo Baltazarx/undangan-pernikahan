@@ -1,6 +1,7 @@
 {
     "devDependencies": {
         "@eslint/js": "^9.19.0",
+        "concurrently": "^9.1.0",
         "eslint": "^9.19.0",
         "globals": "^15.14.0",
         "htmlhint": "^1.1.4",
@@ -12,6 +13,8 @@
         "lint:css": "stylelint css",
         "lint:html": "htmlhint **/*.html",
         "dev": "npx esbuild js/*.js --bundle --outdir=dist --servedir=.",
+        "dev:proxy": "node proxy-server.js",
+        "dev:all": "concurrently \"npm run dev:proxy\" \"npm run dev\"",
         "build": "npx esbuild js/*.js --bundle --minify --outdir=dist"
     },
     "dependencies": {

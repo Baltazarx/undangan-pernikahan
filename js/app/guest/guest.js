@@ -45,7 +45,7 @@ export const guest = (() => {
     const showGuestName = () => {
         /**
          * Make sure "to=" is the last query string.
-         * Ex. ulems.my.id/?id=some-uuid-here&to=name
+         * Ex. your-domain/?id=some-uuid-here&to=name
          */
         const raw = window.location.search.split('to=');
         let name = null;
@@ -115,7 +115,10 @@ export const guest = (() => {
 
         basicAnimation();
         util.timeOut(openAnimation, 1500);
-        util.changeOpacity(document.getElementById('welcome'), false).then((el) => el.remove());
+        const welcomeEl = document.getElementById('welcome');
+        if (welcomeEl) {
+            util.changeOpacity(welcomeEl, false).then((el) => el.remove());
+        }
     };
 
     /**
@@ -200,11 +203,15 @@ export const guest = (() => {
         window.AOS.init();
         document.body.scrollIntoView({ behavior: 'instant' });
 
-        // wait until welcome screen is show.
-        await util.changeOpacity(document.getElementById('welcome'), true);
+        // Hilangkan welcome/loading bila ada, langsung tampilkan konten
+        document.getElementById('welcome')?.remove();
+        document.getElementById('loading')?.remove();
 
-        // remove loading screen and show welcome screen.
-        await util.changeOpacity(document.getElementById('loading'), false).then((el) => el.remove());
+        // Mulai slideshow dan tampilkan tombol theme jika auto
+        slide();
+        if (theme.isAutoMode()) {
+            document.getElementById('button-theme').style.display = 'block';
+        }
     };
 
     /**

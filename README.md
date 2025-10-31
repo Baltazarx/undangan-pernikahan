@@ -10,7 +10,7 @@
 ## 🚀 Demo
 Untuk kamu yang ingin melihat demo terlebih dahulu:
 
-[https://ulems.my.id](https://ulems.my.id/?to=Teman%20teman%20semua)
+[Demo](#)
 
 ## 📦 Documentation
 
@@ -35,7 +35,7 @@ Untuk kamu yang ingin melihat demo terlebih dahulu:
 ## ⏰ Trial API
 Untuk kamu yang ingin mencoba secara gratis:
 
-[https://trial.ulems.my.id](https://trial.ulems.my.id)
+[Trial](#)
 
 ## ⚙️ Tech stack
 

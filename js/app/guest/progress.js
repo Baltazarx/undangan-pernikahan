@@ -38,8 +38,12 @@ export const progress = (() => {
         }
 
         loaded += 1;
-        info.innerText = `Loading ${type} complete ${showInformation()}`;
-        bar.style.width = Math.min((loaded / total) * 100, 100).toString() + '%';
+        if (info) {
+            info.innerText = `Loading ${type} complete ${showInformation()}`;
+        }
+        if (bar) {
+            bar.style.width = Math.min((loaded / total) * 100, 100).toString() + '%';
+        }
 
         if (loaded === total) {
             document.dispatchEvent(new Event('progress.done'));
@@ -52,8 +56,13 @@ export const progress = (() => {
      */
     const invalid = (type) => {
         valid = false;
-        bar.style.backgroundColor = 'red';
-        info.innerText = `Error loading ${type} ${showInformation()}`;
+        if (bar) {
+            bar.style.backgroundColor = 'red';
+        }
+        if (info) {
+            info.innerText = `Error loading ${type} ${showInformation()}`;
+        }
+        document.dispatchEvent(new Event('progress.done'));
     };
 
     /**
@@ -62,6 +71,14 @@ export const progress = (() => {
     const init = () => {
         info = document.getElementById('progress-info');
         bar = document.getElementById('progress-bar');
+
+        if (!info || !bar) {
+            // Jika elemen loader tidak ada, langsung lanjutkan aplikasi
+            valid = false;
+            queueMicrotask(() => document.dispatchEvent(new Event('progress.done')));
+            return;
+        }
+
         info.style.display = 'block';
     };
 
